@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<!-- saved from url=(0069)file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html# -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Muzaev — Portfolio</title>
+<link href="./Samuel Muzaev — Portfolio2_files/css2" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--surface:#161616;--surface2:#1e1e1e;--border:#2a2a2a;--text:#f0ede6;--muted:#888;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Courier Prime',monospace;font-size:15px;line-height:1.6;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:#444;border-radius:2px;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+
+/* SIDENAV */
+.sidenav{position:fixed;left:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:100;}
+.sidenav a{width:6px;height:6px;background:var(--border);border-radius:50%;display:block;transition:all .2s;}
+.sidenav a:hover,.sidenav a.active{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.4);width:6px;height:18px;border-radius:3px;}
+
+/* HERO */
+header{padding:60px 32px 0;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start;animation:fadeUp .8s ease both;}
+.hero-name{font-family:'Inter',sans-serif;font-size:clamp(52px,8vw,96px);font-weight:900;line-height:.95;letter-spacing:-3px;color:var(--text);}
+.hero-name em{font-style:normal;color:#fff;}
+.hero-desc{margin-top:20px;color:var(--muted);max-width:420px;font-size:15px;}
+.social-links{display:flex;gap:10px;margin-top:24px;}
+.social-links a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;color:var(--muted);text-decoration:none;font-size:12px;transition:all .2s;font-family:'DM Mono',monospace;}
+.social-links a:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06);}
+
+/* BADGES */
+.hero-badges{display:flex;flex-direction:column;gap:10px;padding-top:12px;}
+.badge{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:40px;padding:10px 20px;font-size:12px;font-family:'DM Mono',monospace;letter-spacing:.04em;white-space:nowrap;}
+.badge-icon{width:20px;height:20px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:#000;flex-shrink:0;}
+.badge-award{min-width:380px;}
+.badge-award .badge-label{flex:1;}
+.badge-award .badge-links{display:flex;gap:6px;margin-left:8px;}
+.badge-award .badge-links a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--border);border-radius:20px;padding:3px 10px;transition:all .2s;white-space:nowrap;}
+.badge-award .badge-links a:hover{border-color:#fff;color:#fff;}
+
+/* RULE */
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:60px 0;}
+.sec-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#aaa;margin-bottom:32px;display:flex;align-items:center;gap:12px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* EXP + SKILLS — full width, no container, 2 rows stacked */
+.exp-row{width:100%;padding-bottom:40px;border-bottom:1px solid var(--border);margin-bottom:40px;}
+.skills-row-wrap{width:100%;}
+.job-grid{display:grid;gap:2px;}
+.job-item{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:start;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:6px;transition:background .2s;}
+.job-item:hover{background:var(--surface2);}
+.job-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);padding-top:3px;}
+.job-role{font-family:'Inter',sans-serif;font-size:15px;font-weight:700;margin-bottom:3px;}
+.job-company{font-size:12px;color:var(--muted);}
+.skills-row{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-bubble{background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:6px 16px;font-size:13px;transition:all .2s;cursor:default;font-family:'Courier Prime',monospace;}
+.skill-bubble:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.05);}
+
+/* PORTFOLIO TITLE */
+.portfolio-title{font-family:'Inter',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:32px;}
+
+/* BENTO GRID */
+.bento-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:80px;gap:8px;margin-bottom:8px;}
+.bento-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;position:relative;cursor:pointer;transition:border-color .2s,transform .15s;}
+.bento-card:hover{border-color:#444;transform:scale(1.005);}
+.bc-hero{grid-column:span 7;grid-row:span 5;}
+.bc-info{grid-column:span 5;grid-row:span 3;}
+.bc-roles{grid-column:span 5;grid-row:span 2;}
+.bc-vid{grid-column:span 4;grid-row:span 3;}
+.bc-sm1{grid-column:span 4;grid-row:span 3;}
+.bc-sm2{grid-column:span 4;grid-row:span 3;}
+.bc-links{grid-column:span 12;grid-row:span 1;}
+.bento-card-inner{padding:22px;height:100%;display:flex;flex-direction:column;}
+.bc-num{font-family:'DM Mono',monospace;font-size:10px;color:#aaa;letter-spacing:.15em;margin-bottom:8px;}
+.bc-title{font-family:'Inter',sans-serif;font-size:22px;font-weight:800;letter-spacing:-0.5px;line-height:1.1;margin-bottom:10px;flex:1;}
+.bc-desc{font-size:13px;color:var(--muted);line-height:1.5;}
+.bc-media{width:100%;height:100%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:36px;color:#333;position:absolute;inset:0;transition:color .2s;}
+.bc-media:hover{color:#555;}
+.bc-tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.tool-chip{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:3px 9px;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);}
+.bc-roles-inner{padding:16px 22px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;height:100%;}
+.role-tag{background:rgba(255,255,255,.08);color:#ddd;border-radius:20px;padding:4px 12px;font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.03em;}
+.bc-links-inner{padding:0 20px;height:100%;display:flex;align-items:center;gap:20px;}
+.bc-links-inner a{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.05em;transition:color .2s;}
+.bc-links-inner a:hover{color:#fff;}
+
+/* PROJECT 2 BENTO */
+.bento-grid-2{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:80px;gap:8px;}
+.bc2-hero{grid-column:span 5;grid-row:span 5;}
+.bc2-img1{grid-column:span 7;grid-row:span 3;}
+.bc2-info{grid-column:span 4;grid-row:span 2;}
+.bc2-roles{grid-column:span 3;grid-row:span 2;}
+.bc2-links{grid-column:span 12;grid-row:span 1;}
+
+/* COLLAB */
+.collab-logos{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.collab-logo{width:88px;height:54px;background:var(--surface);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.05em;transition:all .2s;}
+.collab-logo:hover{border-color:#555;color:#fff;}
+
+/* PROJECT CARDS */
+.portfolio-title{font-family:'Inter',sans-serif;font-size:clamp(36px,5vw,64px);font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:40px;}
+.project-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.project-header{padding:32px 32px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;}
+.project-num{font-family:'DM Mono',monospace;font-size:10px;color:#aaa;letter-spacing:.15em;margin-bottom:10px;}
+.project-title{font-family:'Inter',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.5px;margin-bottom:10px;line-height:1.15;}
+.project-desc{font-size:14px;color:var(--muted);max-width:520px;line-height:1.65;}
+.tools-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.tool-chip{background:transparent;border:1px solid var(--border);border-radius:6px;padding:5px 14px;font-family:'Courier Prime',monospace;font-size:13px;color:var(--muted);}
+.my-roles{text-align:right;}
+.my-roles-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;}
+.role-tag{display:inline-block;background:rgba(255,255,255,.06);color:#ccc;border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:13px;font-family:'Courier Prime',monospace;margin:2px;}
+.project-links{padding:18px 32px;display:flex;gap:20px;border-top:1px solid var(--border);}
+.project-links a{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:.05em;transition:color .2s;}
+.project-links a:hover{color:#fff;}
+
+/* MASONRY DESIGNS */
+.masonry-grid{columns:3;column-gap:10px;margin-top:24px;}
+.masonry-item{break-inside:avoid;margin-bottom:10px;border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:border-color .2s,transform .2s;cursor:pointer;}
+.masonry-item:hover{border-color:#444;transform:translateY(-2px);}
+.masonry-type-a{background:var(--surface);}
+.masonry-type-a .m-media{width:100%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:32px;color:#333;}
+.masonry-type-a .m-body{padding:14px 16px 16px;}
+.masonry-type-a .m-title{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--text);}
+.masonry-type-a .m-text{font-size:12px;color:var(--muted);line-height:1.55;}
+.masonry-type-b{background:var(--surface2);}
+.masonry-type-b .m-media-only{width:100%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:40px;color:#2a2a2a;}
+.masonry-type-c{background:var(--surface);padding:20px;}
+.masonry-type-c .m-title{font-family:'Inter',sans-serif;font-size:15px;font-weight:800;margin-bottom:8px;line-height:1.3;letter-spacing:-0.3px;}
+.masonry-type-c .m-text{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+.masonry-type-c .m-link{font-family:'DM Mono',monospace;font-size:10px;color:#aaa;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:2px;transition:color .2s,border-color .2s;}
+.masonry-type-c .m-link:hover{color:#fff;border-color:#fff;}
+
+/* SOCIAL MASONRY */
+.social-masonry{columns:4;column-gap:8px;margin-top:24px;}
+.social-item{break-inside:avoid;margin-bottom:8px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:28px;color:#2a2a2a;transition:border-color .2s,transform .2s;cursor:pointer;}
+.social-item:hover{border-color:#444;transform:translateY(-2px);color:#555;}
+
+/* PRESENTATIONS */
+.pres-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px;}
+.pres-thumb{aspect-ratio:16/10;background:var(--surface);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#333;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.pres-thumb:hover{border-color:#555;}
+.pres-overlay{position:absolute;inset:0;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;}
+.pres-thumb:hover .pres-overlay{opacity:1;}
+.pres-open-btn{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:20px;}
+
+/* POPUP */
+.pres-popup{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.pres-popup.open{opacity:1;pointer-events:all;}
+.pres-popup-close{position:absolute;top:24px;right:28px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;cursor:pointer;transition:color .2s;background:none;border:none;}
+.pres-popup-close:hover{color:#fff;}
+.pres-popup-big{width:100%;max-width:860px;aspect-ratio:16/10;background:var(--surface);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:60px;color:#333;margin-bottom:20px;flex-shrink:0;}
+.pres-popup-title{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:#fff;margin-bottom:16px;text-align:center;}
+.pres-popup-strip{display:flex;gap:10px;max-width:860px;width:100%;}
+.pres-popup-strip .p-mini{flex:1;aspect-ratio:16/10;background:var(--surface);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#333;cursor:pointer;transition:all .2s;}
+.pres-popup-strip .p-mini:hover{border-color:#555;}
+.pres-popup-strip .p-mini.active{border-color:#fff;}
+
+/* FOOTER */
+footer{margin-top:80px;padding:40px 32px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin-left:auto;margin-right:auto;color:var(--muted);font-size:12px;font-family:'DM Mono',monospace;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+section{animation:fadeUp .7s ease both;}
+
+@media(max-width:860px){
+  header{grid-template-columns:1fr;}
+  .hero-badges{flex-direction:row;flex-wrap:wrap;}
+  .badge-award{min-width:unset;}
+  .exp-skills-container{grid-template-columns:1fr;}
+  .exp-col{border-right:none;border-bottom:1px solid var(--border);}
+  .bento-grid,.bento-grid-2{grid-template-columns:1fr;grid-auto-rows:auto;}
+  .bc-hero,.bc-info,.bc-roles,.bc-vid,.bc-sm1,.bc-sm2,.bc-links,.bc2-hero,.bc2-img1,.bc2-info,.bc2-roles,.bc2-links{grid-column:span 1;grid-row:span 1;}
+  .bc-hero,.bc2-hero{min-height:200px;}
+  .masonry-grid{columns:2;}
+  .social-masonry{columns:2;}
+  .pres-thumbs{grid-template-columns:1fr 1fr;}
+  .sidenav{display:none;}
+}
+</style>
+</head>
+<body style="">
+
+<nav class="sidenav">
+  <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#about" class=""></a>
+  <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#experience" class=""></a>
+  <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#collab" class=""></a>
+  <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#portfolio" class=""></a>
+  <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#designs" class=""></a>
+  <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#social" class=""></a>
+  <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#presentations" class="active"></a>
+</nav>
+
+<header id="about">
+  <div>
+    <div class="hero-name">Samuel<br><em>Muzaev</em></div>
+    <p class="hero-desc">Designer &amp; creative thinker crafting memorable digital experiences — from visual identities to full product interfaces.</p>
+    <div class="social-links">
+      <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">Dr</a><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">Be</a><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">Li</a><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">Ig</a>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="badge"><div class="badge-icon">✦</div>10 yrs Experience</div>
+    <div class="badge badge-award">
+      <div class="badge-icon">★</div>
+      <span class="badge-label">Awards Winner</span>
+      <div class="badge-links">
+        <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">Awwwards ↗</a>
+        <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">Red Dot ↗</a>
+        <a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">CSS Design ↗</a>
+      </div>
+    </div>
+    <div class="badge"><div class="badge-icon">◎</div>Available for Work</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="rule"></div>
+
+  <section id="experience">
+    <div class="exp-row">
+      <div class="sec-label">Experience</div>
+      <div class="job-grid">
+        <div class="job-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;"><div class="job-date">2022 — Now</div><div><div class="job-role">Lead Product Designer</div><div class="job-company">ACME Studio, Berlin</div></div></div>
+        <div class="job-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.06s, transform 0.5s 0.06s;"><div class="job-date">2019 — 2022</div><div><div class="job-role">Senior UI Designer</div><div class="job-company">Vantage Labs</div></div></div>
+        <div class="job-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.12s, transform 0.5s 0.12s;"><div class="job-date">2016 — 2019</div><div><div class="job-role">Brand &amp; Visual Designer</div><div class="job-company">Freelance</div></div></div>
+        <div class="job-item" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.18s, transform 0.5s 0.18s;"><div class="job-date">2014 — 2016</div><div><div class="job-role">Junior Designer</div><div class="job-company">Pixel Workshop</div></div></div>
+      </div>
+    </div>
+    <div class="skills-row-wrap">
+      <div class="sec-label">Skills</div>
+      <div class="skills-row">
+        <span class="skill-bubble">UI / UX Design</span>
+        <span class="skill-bubble">Brand Identity</span>
+        <span class="skill-bubble">Figma</span>
+        <span class="skill-bubble">Motion Design</span>
+        <span class="skill-bubble">Prototyping</span>
+        <span class="skill-bubble">Design Systems</span>
+        <span class="skill-bubble">Illustrator</span>
+        <span class="skill-bubble">After Effects</span>
+        <span class="skill-bubble">3D / Blender</span>
+        <span class="skill-bubble">Typography</span>
+        <span class="skill-bubble">Front-end (HTML/CSS)</span>
+        <span class="skill-bubble">Creative Direction</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="collab">
+    <div class="sec-label">Collaborated with</div>
+    <div style="display:grid;grid-template-columns:repeat(8,1fr);border:1px solid #2a2a2a;border-radius:8px;overflow:hidden;">
+      <div style="height:76px;background:#161616;border-right:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;padding:0 14px;cursor:default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 68 22" fill="none" style="height:18px;opacity:.38;transition:opacity .2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><text x="0" y="18" font-family="Inter,sans-serif" font-size="18" font-weight="800" fill="#f0ede6" letter-spacing="-1">ACME</text></svg></div>
+      <div style="height:76px;background:#161616;border-right:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;padding:0 14px;cursor:default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 46 22" fill="none" style="height:18px;opacity:.38;transition:opacity .2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><rect x="0" y="2" width="13" height="13" rx="2" fill="#f0ede6"></rect><rect x="17" y="0" width="13" height="8" rx="2" fill="#f0ede6" opacity=".55"></rect><rect x="17" y="10" width="13" height="12" rx="2" fill="#f0ede6" opacity=".28"></rect><rect x="34" y="3" width="11" height="16" rx="2" fill="#f0ede6" opacity=".18"></rect></svg></div>
+      <div style="height:76px;background:#161616;border-right:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;padding:0 14px;cursor:default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 50 22" fill="none" style="height:18px;opacity:.38;transition:opacity .2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><circle cx="11" cy="11" r="9.5" stroke="#f0ede6" stroke-width="2.2"></circle><circle cx="29" cy="11" r="9.5" stroke="#f0ede6" stroke-width="2.2" opacity=".4"></circle></svg></div>
+      <div style="height: 76px; background: rgb(22, 22, 22); border-right: 1px solid rgb(42, 42, 42); display: flex; align-items: center; justify-content: center; padding: 0px 14px; cursor: default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 58 22" fill="none" style="height:18px;opacity:.38;transition:opacity .2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><text x="0" y="17" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#f0ede6">STR/M</text></svg></div>
+      <div style="height: 76px; background: rgb(22, 22, 22); border-right: 1px solid rgb(42, 42, 42); display: flex; align-items: center; justify-content: center; padding: 0px 14px; cursor: default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 42 22" fill="none" style="height: 18px; opacity: 0.38; transition: opacity 0.2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><polygon points="21,1 40,21 2,21" stroke="#f0ede6" stroke-width="2" fill="none"></polygon><polygon points="21,9 31,21 11,21" fill="#f0ede6" opacity=".35"></polygon></svg></div>
+      <div style="height:76px;background:#161616;border-right:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;padding:0 14px;cursor:default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 56 22" fill="none" style="height:18px;opacity:.38;transition:opacity .2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><polygon points="11,1 21,11 11,21 1,11" fill="#f0ede6"></polygon><text x="25" y="16" font-family="DM Mono,monospace" font-size="11" fill="#f0ede6" opacity=".6">flux</text></svg></div>
+      <div style="height:76px;background:#161616;border-right:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;padding:0 14px;cursor:default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 48 22" fill="none" style="height:18px;opacity:.38;transition:opacity .2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><ellipse cx="24" cy="11" rx="21" ry="8.5" stroke="#f0ede6" stroke-width="2"></ellipse><ellipse cx="24" cy="11" rx="21" ry="8.5" stroke="#f0ede6" stroke-width="2" transform="rotate(55 24 11)" opacity=".3"></ellipse><circle cx="24" cy="11" r="3.2" fill="#f0ede6"></circle></svg></div>
+      <div style="height:76px;background:#161616;display:flex;align-items:center;justify-content:center;padding:0 14px;cursor:default;" onmouseover="this.style.background=&#39;#1e1e1e&#39;" onmouseout="this.style.background=&#39;#161616&#39;"><svg viewBox="0 0 50 22" fill="none" style="height:18px;opacity:.38;transition:opacity .2s;" onmouseover="this.style.opacity=&#39;.7&#39;" onmouseout="this.style.opacity=&#39;.38&#39;"><line x1="2" y1="6" x2="22" y2="6" stroke="#f0ede6" stroke-width="2.2"></line><line x1="2" y1="11" x2="16" y2="11" stroke="#f0ede6" stroke-width="2.2" opacity=".5"></line><line x1="2" y1="16" x2="19" y2="16" stroke="#f0ede6" stroke-width="2.2" opacity=".25"></line><text x="26" y="16" font-family="DM Mono,monospace" font-size="10" fill="#f0ede6" opacity=".55">mn</text></svg></div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="portfolio">
+    <div class="portfolio-title">Portfolio</div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-num">Project / 01</div>
+          <div class="project-title">Orbit Design System</div>
+          <p class="project-desc">A comprehensive component library and visual language built for a B2B SaaS platform, reducing design-to-dev handoff time by 40%.</p>
+          <div class="tools-row"><span class="tool-chip">Figma</span><span class="tool-chip">Tokens</span><span class="tool-chip">Storybook</span><span class="tool-chip">React</span></div>
+        </div>
+        <div class="my-roles">
+          <div class="my-roles-label">My Roles</div>
+          <span class="role-tag">Lead Designer</span><br><span class="role-tag">Research</span><br><span class="role-tag">Documentation</span>
+        </div>
+      </div>
+      <div style="padding:16px 16px 0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 2fr;grid-template-rows:200px 180px;gap:8px;">
+          <div style="background:#1e1e1e;border:1px solid #2a2a2a;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:36px;color:#2d2d2d;cursor:pointer;transition:border-color .2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+          <div style="background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: rgb(45, 45, 45); cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+          <div style="grid-row: span 2; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: rgb(45, 45, 45); cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+          <div style="background:#1e1e1e;border:1px solid #2a2a2a;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;"><svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M1 1.5L19 12L1 22.5V1.5Z" fill="#666" stroke="#666" stroke-width="1.5" stroke-linejoin="round"></path></svg></div>
+          <div style="background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: rgb(45, 45, 45); cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+        </div>
+      </div>
+      <div class="project-links" style="margin-top:16px;"><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">↗ Live Project</a><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">↗ Case Study</a><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">↗ GitHub</a></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div>
+          <div class="project-num">Project / 02</div>
+          <div class="project-title">Nova Brand Identity</div>
+          <p class="project-desc">Full brand overhaul for a fintech startup — logo, colour system, iconography, motion guidelines, and marketing collateral.</p>
+          <div class="tools-row"><span class="tool-chip">Illustrator</span><span class="tool-chip">After Effects</span><span class="tool-chip">Photoshop</span></div>
+        </div>
+        <div class="my-roles">
+          <div class="my-roles-label">My Roles</div>
+          <span class="role-tag">Art Direction</span><br><span class="role-tag">Motion</span>
+        </div>
+      </div>
+      <div style="padding:16px 16px 0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 2fr;grid-template-rows:200px 180px;gap:8px;">
+          <div style="background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: rgb(45, 45, 45); cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+          <div style="background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: rgb(45, 45, 45); cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+          <div style="grid-row: span 2; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: rgb(45, 45, 45); cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+          <div style="background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;"><svg width="20" height="24" viewBox="0 0 20 24" fill="none"><path d="M1 1.5L19 12L1 22.5V1.5Z" fill="#666" stroke="#666" stroke-width="1.5" stroke-linejoin="round"></path></svg></div>
+          <div style="background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 36px; color: rgb(45, 45, 45); cursor: pointer; transition: border-color 0.2s;" onmouseover="this.style.borderColor=&#39;#3d3d3d&#39;" onmouseout="this.style.borderColor=&#39;#2a2a2a&#39;">▣</div>
+        </div>
+      </div>
+      <div class="project-links" style="margin-top:16px;"><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">↗ Behance</a><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#">↗ Case Study</a></div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="designs">
+    <div class="sec-label">Some Designs by Me</div>
+    <div class="masonry-grid">
+      <div class="masonry-item masonry-type-a" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.24s, transform 0.5s 0.24s;"><div class="m-media" style="height:200px;">🖼</div><div class="m-body"><div class="m-title">Brand System — Nova</div><div class="m-text">A cohesive visual language built from the ground up for a fintech company, spanning digital and print.</div></div></div>
+      <div class="masonry-item masonry-type-b" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.3s, transform 0.5s 0.3s;"><div class="m-media-only" style="height:240px;">🎞</div></div>
+      <div class="masonry-item masonry-type-c" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.36s, transform 0.5s 0.36s;"><div class="m-title">On Visual Rhythm in Interface Design</div><div class="m-text">How spacing, proportion, and typographic scale create a sense of invisible order — and why most apps break it without knowing.</div><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#" class="m-link">Read More ↗</a></div>
+      <div class="masonry-item masonry-type-b" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.42s, transform 0.5s 0.42s;"><div class="m-media-only" style="height:180px;">🖼</div></div>
+      <div class="masonry-item masonry-type-a" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;"><div class="m-media" style="height:160px;">▶</div><div class="m-body"><div class="m-title">Motion Exploration — Orbit</div><div class="m-text">Micro-interactions and transition studies for the Orbit component library.</div></div></div>
+      <div class="masonry-item masonry-type-c" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.06s, transform 0.5s 0.06s;"><div class="m-title">Why I Design in Grayscale First</div><div class="m-text">Removing colour forces you to rely on hierarchy, contrast, and structure. Every project starts in black &amp; white in my studio.</div><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#" class="m-link">Read Article ↗</a></div>
+      <div class="masonry-item masonry-type-b" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.12s, transform 0.5s 0.12s;"><div class="m-media-only" style="height:280px;">🖼</div></div>
+      <div class="masonry-item masonry-type-a" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.18s, transform 0.5s 0.18s;"><div class="m-media" style="height:120px;">🖼</div><div class="m-body"><div class="m-title">Packaging Design — Strm</div><div class="m-text">Label and packaging concept for a Georgian mineral water brand.</div></div></div>
+      <div class="masonry-item masonry-type-c" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.24s, transform 0.5s 0.24s;"><div class="m-title">Tbilisi Design Week 2024</div><div class="m-text">I spoke about the intersection of Eastern European visual culture and contemporary product design. Here are my notes.</div><a href="file:///Users/samuelmuzaevi/Downloads/samuel-muzaev-portfolio_3.html#" class="m-link">View Slides ↗</a></div>
+      <div class="masonry-item masonry-type-b" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.3s, transform 0.5s 0.3s;"><div class="m-media-only" style="height:200px;">🎞</div></div>
+      <div class="masonry-item masonry-type-a" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.36s, transform 0.5s 0.36s;"><div class="m-media" style="height:240px;">🖼</div><div class="m-body"><div class="m-title">Typeface Exploration — Display</div><div class="m-text">A personal project exploring custom letterforms inspired by Soviet-era Georgian signage.</div></div></div>
+      <div class="masonry-item masonry-type-b" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.42s, transform 0.5s 0.42s;"><div class="m-media-only" style="height:160px;">🖼</div></div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="social">
+    <div class="sec-label">Social Media Posts</div>
+    <div class="social-masonry">
+      <div class="social-item" style="height: 200px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">🖼</div>
+      <div class="social-item" style="height: 140px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.06s, transform 0.5s 0.06s;">🎞</div>
+      <div class="social-item" style="height: 170px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.12s, transform 0.5s 0.12s;">🖼</div>
+      <div class="social-item" style="height: 220px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.18s, transform 0.5s 0.18s;">🎞</div>
+      <div class="social-item" style="height: 160px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.24s, transform 0.5s 0.24s;">🖼</div>
+      <div class="social-item" style="height: 240px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.3s, transform 0.5s 0.3s;">🖼</div>
+      <div class="social-item" style="height: 130px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.36s, transform 0.5s 0.36s;">🎞</div>
+      <div class="social-item" style="height: 190px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.42s, transform 0.5s 0.42s;">🖼</div>
+      <div class="social-item" style="height: 210px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">🖼</div>
+      <div class="social-item" style="height: 150px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.06s, transform 0.5s 0.06s;">🎞</div>
+      <div class="social-item" style="height: 180px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.12s, transform 0.5s 0.12s;">🖼</div>
+      <div class="social-item" style="height: 230px; opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.18s, transform 0.5s 0.18s;">🖼</div>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+
+  <section id="presentations">
+    <div class="sec-label">Presentations</div>
+    <div class="pres-thumbs">
+      <div class="pres-thumb" onclick="openPres(0)" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.24s, transform 0.5s 0.24s;"><span style="font-size:22px;color:#333;">▤</span><div class="pres-overlay"><span class="pres-open-btn">Open ↗</span></div></div>
+      <div class="pres-thumb" onclick="openPres(1)" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.3s, transform 0.5s 0.3s;"><span style="font-size:22px;color:#333;">▤</span><div class="pres-overlay"><span class="pres-open-btn">Open ↗</span></div></div>
+      <div class="pres-thumb" onclick="openPres(2)" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s 0.36s, transform 0.5s 0.36s;"><span style="font-size:22px;color:#333;">▤</span><div class="pres-overlay"><span class="pres-open-btn">Open ↗</span></div></div>
+    </div>
+  </section>
+</div>
+
+<div id="presPopup" style="position: fixed; inset: 0px; z-index: 1000; background: rgba(0, 0, 0, 0.97); display: flex; align-items: stretch; opacity: 0; pointer-events: none; transition: opacity 0.3s;">
+
+  <button onclick="closePres()" style="position: absolute; top: 20px; right: 24px; font-family: &quot;DM Mono&quot;, monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(85, 85, 85); cursor: pointer; background: none; border: none; z-index: 10; transition: color 0.2s;" onmouseover="this.style.color=&#39;#fff&#39;" onmouseout="this.style.color=&#39;#555&#39;">x Close</button>
+
+  <div style="width:260px;flex-shrink:0;border-right:1px solid #2a2a2a;overflow-y:auto;padding:16px 12px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.8fr;grid-template-rows:repeat(8,38px);gap:4px;min-height:320px;">
+      <div id="th0" onclick="selectThumb(0)" style="grid-area: 1 / 1 / span 3; background: rgb(30, 30, 30); border: 1px solid rgb(255, 255, 255); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(51, 51, 51); cursor: pointer; position: relative; transition: border-color 0.15s;">▤<span style="position:absolute;bottom:3px;right:4px;font-family:DM Mono,monospace;font-size:7px;color:#666;">01</span></div>
+      <div id="th1" onclick="selectThumb(1)" style="grid-area: 4 / 1 / span 2; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(51, 51, 51); cursor: pointer; position: relative; transition: border-color 0.15s;">▤<span style="position:absolute;bottom:3px;right:4px;font-family:DM Mono,monospace;font-size:7px;color:#666;">02</span></div>
+      <div id="th2" onclick="selectThumb(2)" style="grid-area: 6 / 1 / span 3; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(51, 51, 51); cursor: pointer; position: relative; transition: border-color 0.15s;">▤<span style="position:absolute;bottom:3px;right:4px;font-family:DM Mono,monospace;font-size:7px;color:#666;">03</span></div>
+      <div id="th3" onclick="selectThumb(3)" style="grid-area: 1 / 2 / span 4; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(51, 51, 51); cursor: pointer; position: relative; transition: border-color 0.15s;">▤<span style="position:absolute;bottom:3px;right:4px;font-family:DM Mono,monospace;font-size:7px;color:#666;">04</span></div>
+      <div id="th4" onclick="selectThumb(4)" style="grid-area: 5 / 2 / span 2; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(51, 51, 51); cursor: pointer; position: relative; transition: border-color 0.15s;">▤<span style="position:absolute;bottom:3px;right:4px;font-family:DM Mono,monospace;font-size:7px;color:#666;">05</span></div>
+      <div id="th5" onclick="selectThumb(5)" style="grid-area: 7 / 2 / span 2; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgb(51, 51, 51); cursor: pointer; position: relative; transition: border-color 0.15s;">▤<span style="position:absolute;bottom:3px;right:4px;font-family:DM Mono,monospace;font-size:7px;color:#666;">06</span></div>
+      <div id="th6" onclick="selectThumb(6)" style="grid-area: 1 / 3 / span 8; background: rgb(30, 30, 30); border: 1px solid rgb(42, 42, 42); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: rgb(42, 42, 42); cursor: pointer; position: relative; transition: border-color 0.15s;">▤<span style="position:absolute;bottom:4px;right:5px;font-family:DM Mono,monospace;font-size:7px;color:#555;">07</span></div>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;flex-direction:column;padding:36px 40px;overflow-y:auto;">
+    <div style="width:100%;aspect-ratio:16/10;background:#161616;border:1px solid #2a2a2a;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:72px;color:#222;flex-shrink:0;margin-bottom:28px;">▤</div>
+    <div id="presPopTitle" style="font-family:Inter,sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.4px;line-height:1.2;margin-bottom:10px;">Design Systems at Scale</div>
+    <div id="presPopDesc" style="font-size:13px;color:#888;line-height:1.7;margin-bottom:24px;max-width:540px;font-family:Courier Prime,monospace;">A comprehensive talk on building scalable design systems for large product teams — covering token architecture, component governance, and cross-functional collaboration between design and engineering.</div>
+    <div style="display:flex;gap:36px;padding-top:18px;border-top:1px solid #2a2a2a;flex-wrap:wrap;">
+      <div><span style="display:block;font-family:DM Mono,monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#444;margin-bottom:5px;">Year</span><span id="presPopYear" style="font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#bbb;">2024</span></div>
+      <div><span style="display:block;font-family:DM Mono,monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#444;margin-bottom:5px;">Client / Event</span><span id="presPopClient" style="font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#bbb;">Tbilisi Design Week</span></div>
+      <div><span style="display:block;font-family:DM Mono,monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#444;margin-bottom:5px;">Slides</span><span id="presPopSlides" style="font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#bbb;">42 slides</span></div>
+      <div><span style="display:block;font-family:DM Mono,monospace;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:#444;margin-bottom:5px;">Format</span><span id="presPopFormat" style="font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#bbb;">Keynote</span></div>
+    </div>
+  </div>
+</div>
+
+<footer><span>© 2026 Samuel Muzaev</span><span>Open to collaboration ↗</span></footer>
+
+<script>
+const sections=document.querySelectorAll('section[id],header[id]');
+const dots=document.querySelectorAll('.sidenav a');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){dots.forEach(d=>d.classList.remove('active'));const m=document.querySelector('.sidenav a[href="#'+e.target.id+'"]');if(m)m.classList.add('active');}});},{threshold:0.3});
+sections.forEach(s=>obs.observe(s));
+
+const fadeEls=document.querySelectorAll('.job-item,.bento-card,.masonry-item,.social-item,.collab-logo,.pres-thumb');
+const fadeObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});},{threshold:0.08});
+fadeEls.forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(16px)';el.style.transition='opacity .5s '+(i%8*0.06)+'s ease,transform .5s '+(i%8*0.06)+'s ease';fadeObs.observe(el);});
+
+const presData=[
+  {title:'Design Systems at Scale',desc:'A comprehensive talk on building scalable design systems for large product teams — covering token architecture, component governance, and cross-functional collaboration between design and engineering.',year:'2024',client:'Tbilisi Design Week',slides:'42 slides',format:'Keynote'},
+  {title:'Brand Identity in the Digital Age',desc:'How brands must evolve their visual language for digital-first environments. The role of motion, typography, and interaction in shaping brand perception.',year:'2023',client:'Vienna Creative Summit',slides:'36 slides',format:'Keynote'},
+  {title:'Motion as a Design Language',desc:'Exploring the principles of meaningful animation in UI — how timing, easing, and choreography communicate intent and guide user attention through complex interfaces.',year:'2023',client:'UX Tbilisi Conference',slides:'28 slides',format:'Workshop'}
+];
+function openPres(idx){
+  const d=presData[idx]||presData[0];
+  document.getElementById('presPopTitle').textContent=d.title;
+  document.getElementById('presPopDesc').textContent=d.desc;
+  document.getElementById('presPopYear').textContent=d.year;
+  document.getElementById('presPopClient').textContent=d.client;
+  document.getElementById('presPopSlides').textContent=d.slides;
+  document.getElementById('presPopFormat').textContent=d.format;
+  selectThumb(0);
+  const p=document.getElementById('presPopup');
+  p.style.opacity='1';p.style.pointerEvents='all';
+  document.body.style.overflow='hidden';
+}
+function closePres(){
+  const p=document.getElementById('presPopup');
+  p.style.opacity='0';p.style.pointerEvents='none';
+  document.body.style.overflow='';
+}
+function selectThumb(idx){
+  for(let i=0;i<7;i++){
+    const el=document.getElementById('th'+i);
+    if(el) el.style.borderColor = (i===idx) ? '#ffffff' : '#2a2a2a';
+  }
+}
+document.getElementById('presPopup').addEventListener('click',function(e){if(e.target===this)closePres();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePres();});
+</script>
+
+
+</body></html>
